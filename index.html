@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspenson X</title>
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* Responsive Top Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 100;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0, 0, 0, 0);
+        }
+
+        header.scrolled {
+            height: 120px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-fixed {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.8;
+            flex: 1; 
+        }
+
+        .brand-fixed span {
+            font-weight: 600;
+        }
+
+        /* Navigation Tabs */
+        nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a, nav button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav button:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .header-right { flex: 1; }
+
+        /* Sections Styling */
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            position: relative;
+            z-index: 10;
+        }
+
+        .home-content {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(255,255,255,0.2));
+            opacity: 0;
+            animation: fadeInLogo 1.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            text-align: center;
+            min-height: 1.2em;
+        }
+
+        /* Get Started Button */
+        .get-started-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInButton 1s ease-out forwards;
+            animation-delay: 3s;
+        }
+
+        .get-started-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInButton {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About Section Layout */
+        .about-content {
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .executor-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        .executor-img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .about-text-box {
+            flex: 1;
+            max-width: 450px;
+            text-align: right;
+        }
+
+        .about-text-box h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .about-text-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .highlight { color: #ffffff; font-weight: 600; }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: white;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Background Animated Spots */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .spot {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 25s infinite alternate ease-in-out;
+        }
+
+        .spot-1 { width: 60vw; height: 60vw; top: -10%; left: -5%; }
+        .spot-2 { width: 50vw; height: 50vw; bottom: -10%; right: -5%; opacity: 0.6; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(4vw, 6vh) scale(1.05); }
+            100% { transform: translate(-2vw, -4vh) scale(1); }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="brand-fixed">Aspenson <span>X</span></div>
+        <nav>
+            <button onclick="document.getElementById('home').scrollIntoView();">Home</button>
+            <button onclick="document.getElementById('about').scrollIntoView();">About</button>
+            <button onclick="window.open('https://mega.nz/file/CxIU0aYK#eZyej-_Z7EN9LK5ERP-PmEFYLuviSiMo5JPrAVHgF7Q', '_blank');">Download</button>
+        </nav>
+        <div class="header-right"></div>
+    </header>
+
+    <div class="background-container">
+        <div class="spot spot-1"></div>
+        <div class="spot spot-2"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <section class="home-content" id="home">
+        <img src="logo.png" alt="Logo" class="logo-img">
+        <h1 class="main-title" id="typewriter"></h1>
+        <a href="https://mega.nz/file/CxIU0aYK#eZyej-_Z7EN9LK5ERP-PmEFYLuviSiMo5JPrAVHgF7Q" target="_blank" class="get-started-btn">Get Started</a>
+    </section>
+
+    <section class="about-content" id="about">
+        <div class="executor-container" id="tilt-container">
+            <img src="executor.png" alt="Executor UI" class="executor-img" id="tilt-img">
+        </div>
+
+        <div class="about-text-box">
+            <h2>About</h2>
+            <p>
+                <span class="highlight">Aspenson X</span> primarily refers to a powerful, now-defunct, third-party software 
+                used for running custom Lua scripts within the game environment of Roblox.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        /* Header Scroll Effect */
+        const header = document.getElementById('main-header');
+        window.onscroll = function() {
+            if (window.pageYOffset > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        };
+
+        /* Typing Effect */
+        const text = "Aspenson X";
+        const delay = 150; 
+        const element = document.getElementById("typewriter");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, delay);
+            } else {
+                element.innerHTML += '<span class="cursor">|</span>';
+            }
+        }
+
+        /* Smooth Tilt Effect for executor.png */
+        const img = document.getElementById('tilt-img');
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const middleX = window.innerWidth / 2;
+            const middleY = window.innerHeight / 2;
+            const offsetX = ((x - middleX) / middleX) * 15;
+            const offsetY = ((y - middleY) / middleY) * 15;
+            img.style.transform = `rotateY(${offsetX}deg) rotateX(${-offsetY}deg)`;
+        });
+
+        window.onload = () => {
+            setTimeout(typeWriter, 1200);
+        };
+    </script>
+
+</body>
+</html>
